@@ -1,0 +1,29 @@
+;This code was created for the random selection of teams in a tournament. It prints in the message box a set of n numbers (first parameter) in random order and it repeats that for a number of consequent draws (second parameter).
+
+;For instance, the command "randomTeams 25 3" prints in random order the numbers from 1 to 25, in 3 consequent draw rounds.
+
+
+randomTeams 25 3
+
+
+
+to randomTeams :a :b
+if :b=0
+[stop]
+print '*****Round ' print :b
+print '__Teams in random order: '
+randTable :a []
+[randomTeams :a :b-1]
+end
+
+
+to randTable :a :table
+if equal? (leng :table) :a
+[stop]
+localmake "randomNum random 1 :a+1 
+ if (not ismember :randomNum :table)[
+   print :randomNum
+	localmake "table fput :randomNum :table
+  ]
+randTable :a :table
+end

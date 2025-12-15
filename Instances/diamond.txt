@@ -1,0 +1,79 @@
+TO centersquare :x
+movedown :x/2
+moveleft :x/2
+square :x
+moveright :x/2
+moveup :x/2
+END
+
+to rotatepyramide :x :theta :omega :phi
+up :theta
+rr :omega
+centersquare :x
+up 90
+pu
+fd (:x*(sqrt(2))/2)*tan(:phi)
+dn 90
+pd
+rt 45
+repeat 4 [down 180-:phi
+fd (:x*(sqrt(2))/2)/cos(:phi)
+bk (:x*(sqrt(2))/2)/cos(:phi)
+up 180-:phi
+rt 90]
+end
+
+to mirrorpyramide :x :phi
+centersquare :x
+up 90
+pu
+fd (:x*(sqrt(2))/2)*tan(:phi)
+dn 90
+pd
+lt 45
+repeat 4 [down 180-:phi
+fd (:x*(sqrt(2))/2)/cos(:phi)
+bk (:x*(sqrt(2))/2)/cos(:phi)
+up 180-:phi
+lt 90]
+end
+
+TO oktaedron :x :theta :omega :phi 
+rotatepyramide :x :theta :omega :phi
+lt 45
+dn 90
+pu
+fd (:x*(sqrt(2))/2)*tan(:phi)
+up 90
+rr 180
+mirrorpyramide :x :phi
+end
+
+to diamond :x :theta :omega :phi
+up 90 pu fd :x/2
+oktaedron :x :theta :omega :phi 
+end
+
+cs 
+diamond 100 0 0 45
+
+;----------
+  TO moveup :x
+pu fd :x pd
+END
+
+TO movedown :x
+pu bk :x pd
+END
+
+TO moveleft :x
+pu rt 90 bk :x lt 90 pd
+END
+
+TO moveright :x
+pu rt 90 fd :x lt 90 pd
+END
+
+TO square :x
+  repeat 4 [fd :x rt 90]
+END

@@ -1,0 +1,38 @@
+to polygon :a :n
+repeat :n[forward :a right 360/:n]
+end
+
+TO wing :a :n :k
+if :k < 1 [stop]
+polygon :a :n
+wing 2*:a/3 :n :k-1
+end 
+
+To moving_wing :a :n :k :m
+roll_right :m
+wing :a :n :k 
+end
+
+to butterfly :a :n :k :m
+repeat 2 [roll_right :m
+right 180/:n
+wing :a :n :k
+left 180/:n
+roll_left :m
+right 180 ]
+end
+
+To many :a :n :k :m
+butterfly :a :n :k :m
+penup forward 150
+up 45
+right 70 pendown
+butterfly :a/2 :n :k :m
+penup forward  100 
+down 90 forward 100
+right 70 pendown
+butterfly :a/2 :n :k :m
+end
+
+cs
+many 50 6 4 50

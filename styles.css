@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #a1d0fe;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: relative; 
+}
+
+.logo-top-center {
+    max-width: 500px; /* Adjust the size as needed */
+    margin-top: 20px;
+}
+
+.catchy-phrase {
+    font-size: 36px;
+    color: #000;  /* Text color */
+    margin-top: 20px;
+}
+
+.start-text {
+    font-size: 18px;
+    color: #fff; /* Text color */
+    margin-top: 20px;
+}
+
+.logo-bottom-right {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    max-width: 100px; /* Adjust the size as needed */
+}
+
+.gif-image {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    max-width: 400px; /* Adjust the size as needed */
+}

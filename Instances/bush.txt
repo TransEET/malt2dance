@@ -1,0 +1,52 @@
+to tree80s :a :X :c
+if :a < 4 [stop]
+fd :a
+lt :X
+tree80s :a*1/2 :X :c
+rt 2*:X
+tree80s (:a*1/2)/:c :X :c
+lt :X
+bk :a
+end
+
+to wind80s :a :x :c
+penup bk 150 pendown
+tree80s :a :x :c
+end
+
+to tree00s :a :X :c
+if :a < 4 [stop]
+fd :a
+lt :X
+tree00s :a*2/3 :X :c
+rt 2*:X
+tree00s (:a*2/3)/:c :X :c
+lt :X
+bk :a
+end
+
+to wind00s :a :x :c
+penup bk 150 pendown
+tree00s :a :x :c
+end
+
+to tree10s :a :X :c :d
+if :a < 4 [stop]
+fd :a
+lt :X
+tree10s :a*5/6 :X :c :d
+rt 2*:X
+rr :d
+tree10s (:a*5/6)/:c :X :c :d
+rl :d
+lt :X
+bk :a
+end
+
+to wind10s :a :x :c :d
+penup bk 150 pendown
+tree10s :a :x :c :d
+end
+
+cs
+wind10s 70 40 2 0

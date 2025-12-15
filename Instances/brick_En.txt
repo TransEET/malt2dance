@@ -1,0 +1,17 @@
+to rectangle :height :width
+repeat 2 [forward :height right 90
+ forward :width right 90]
+end
+
+to brick :width :height :length
+repeat 2[
+rectangle :height  :width
+forward :height
+down 90
+rectangle :length :width
+forward :length
+down 90]
+end
+
+cg
+brick 20 10 30

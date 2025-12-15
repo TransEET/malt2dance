@@ -1,0 +1,11 @@
+27/4/2015
+
+three.js-master r148
+
+To curved :length :n
+repeat 2 [forward :length right 90
+repeat :n [forward 1 down :n/360] right 90]
+end
+
+cs
+curved 40 150
